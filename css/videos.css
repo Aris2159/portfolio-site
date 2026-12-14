@@ -91,3 +91,31 @@ body {
     }
 }
 
+
+/* List of the channel's recent videos (buttons made by pages/videos.js) */
+.video-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+/* Same square, black-bordered retro buttons used on the rest of the site */
+.video-list button {
+    font-family: 'VT323', 'Comic Sans MS', sans-serif;
+    font-size: 18px;
+    letter-spacing: 1px;
+    padding: 8px 14px;
+    cursor: pointer;
+    border: 2px solid #000;
+    border-radius: 0;
+    background-color: #FFB343;
+    max-width: 100%;
+    transition: all 0.3s ease;
+}
+
+.video-list button:hover {
+    background-color: #ff9900;
+    transform: scale(1.05);
+}

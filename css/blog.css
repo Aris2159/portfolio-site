@@ -123,3 +123,106 @@ body {
 .back-link a:hover {
     text-decoration: underline;
 }
+/* =====================================================================
+   BLOG LAYOUT (pages/blog.html + pages/post.html)
+   Everything the blog needs lives in this file, with "blog-" class
+   names, so it never shares rules with archive.css. Change anything
+   here for a custom blog design without affecting the Archive page.
+   (Starts as a copy of the archive look.)
+   ===================================================================== */
+
+/* Main content box */
+.blog-box {
+    background-color: #FFB343;
+    padding: 40px;
+    max-width: 800px;
+    margin: 20px auto;
+    text-align: center;
+    font-family: 'VT323', 'Comic Sans MS', sans-serif;
+    letter-spacing: 2px;
+    line-height: 1.6;
+}
+
+.blog-box h1 {
+    margin: 0 0 20px 0;
+    font-size: 36px;
+}
+
+/* White intro panel on the blog list */
+.blog-intro {
+    background-color: #fffdfd;
+    border: 2px solid #000;
+    padding: 20px;
+    margin-bottom: 20px;
+    font-size: 20px;
+}
+
+.blog-intro p {
+    margin: 5px 0;
+}
+
+/* Post list: one post per row, full width of the box */
+.blog-list {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 15px;
+}
+
+/* Buttons on the blog pages (post buttons + "Back to Blog") */
+.blog-box button {
+    font-family: 'VT323', 'Comic Sans MS', sans-serif;
+    padding: 10px 20px;
+    font-size: 16px;
+    cursor: pointer;
+    border: 2px solid #000;
+    background-color: #FFB343;
+    border-radius: 0;
+    transition: all 0.3s ease;
+}
+
+.blog-box button:hover {
+    background-color: #ff9900;
+    transform: scale(1.05);
+}
+
+/* Post button: title, then date, then description */
+.blog-list .post-button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    font-size: 20px;
+}
+
+.blog-list .post-button .date {
+    margin-top: 0;
+    color: #333333;
+}
+
+.post-description {
+    font-size: 16px;
+}
+
+/* Post page: white panel holding the full post */
+.blog-post {
+    background-color: #fffdfd;
+    border: 2px solid #000;
+    font-size: 20px;
+}
+
+.blog-box #post-content {
+    margin: 0 0 20px 0;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Back button centred under the post */
+.blog-box .back-link {
+    text-align: center;
+    padding: 0;
+}
+
+.blog-box a {
+    text-decoration: none;
+}

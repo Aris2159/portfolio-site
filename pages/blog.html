@@ -3,41 +3,34 @@
 
 <head>
     <meta charset="UTF-8">
+    <!-- Mobile view -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>My Blog</title>
-    <link rel="stylesheet" href="css/global.css">
-    <link rel="stylesheet" href="css/blog.css">
-    <script src="script.js"></script>
-    <script src="load-components.js"></script>
+    <link rel="stylesheet" href="/css/global.css">
+    <link rel="stylesheet" href="/css/blog.css">
+    <script src="/script.js"></script>
+    <script src="/load-components.js"></script>
+    <!-- builds post list from the blog Netlify function -->
+    <script src="/pages/blog.js" defer></script>
 </head>
 
-<body style="background-image: url('images/blog.jpg'); background-repeat: no-repeat; background-size: cover;"></body>
+<body style="background-image: url('/images/blog.jpg'); background-repeat: no-repeat; background-size: cover;">
 
-<body>
-    <div class="blog-title">
-        <h1>📝 MY BLOG</h1>
+    <div class="blog-box">
+
+        <h1>📝 My Blog 📝</h1>
+
+        <div class="blog-intro">
+            <p>Thoughts, stories and updates from my life on the web.</p>
+        </div>
+
+        <!-- One button per post newest first -->
+        <div class="blog-list" id="post-list">
+            <p>Loading posts...</p>
+        </div>
+
     </div>
-    <div class="blog-container">
-        <div id="post-list">Loading posts...</div>
-    </div>
 
-    <script>
-        fetch('posts.json')
-            .then(r => r.json())
-            .then(posts => {
-                // Sort newest first
-                posts.sort((a, b) => new Date(b.date) - new Date(a.date));
-
-                const html = posts.map(post => `
-                    <div class="post-entry">
-                        <a href="post.html?slug=${post.slug}">${post.title}</a>
-                        <span class="date">${post.date}</span>
-                        <p>${post.description}</p>
-                    </div>
-                `).join('');
-
-                document.getElementById('post-list').innerHTML = html;
-            });
-    </script>
 </body>
 
 </html>

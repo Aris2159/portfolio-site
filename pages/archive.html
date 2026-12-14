@@ -4,6 +4,8 @@
 
 <head>
     <meta charset="UTF-8">
+    <!-- Mobile view -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>ARCHIVE</title>
 
     <link rel="stylesheet" href="/css/global.css">
@@ -24,10 +26,15 @@
             <p>Course notes, videos, assignments, and resources.</p>
         </div>
 
-        <!-- Automatically generated course buttons -->
+        <!-- automatically generat  buttons -->
         <div class="course-buttons" id="course-buttons">
             <p>Loading courses...</p>
         </div>
+
+        <!-- the login function clears the session cookie and returns to login -->
+        <p>
+            <a href="/.netlify/functions/login?logout=1"><button type="button">🔓 Log Out</button></a>
+        </p>
 
     </div>
 

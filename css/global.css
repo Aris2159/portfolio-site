@@ -10,7 +10,7 @@ body {
 
 @font-face {
     font-family: "VT323";
-    src: url("fonts/VT323-Regular.ttf") format("truetype");
+    src: url("../fonts/VT323-Regular.ttf") format("truetype");
 }
 
 .navbar {
@@ -81,4 +81,94 @@ body {
 
 .footer {
     margin-top: auto;
+}
+
+/* =====================================================================
+   MOBILE (phones / screens 600px wide or less)
+   All small-screen fixes for every page live here, because global.css
+   is loaded on every page. "body ..." makes these rules win over the
+   desktop rules in each page's own CSS file.
+   ===================================================================== */
+@media (max-width: 600px) {
+
+    /* Navbar: let the buttons wrap onto several lines instead of running off-screen */
+    .navbar {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 6px;
+        padding: 6px;
+    }
+
+    .navbar a {
+        font-size: 16px;
+        padding: 4px 8px;
+        margin: 0;
+    }
+
+    /* Images never wider than the screen */
+    body img {
+        max-width: 100%;
+        height: auto;
+    }
+
+    /* Coloured content boxes: less padding and margin so text has room */
+    body .box,
+    body .blog-box,
+    body .introduction,
+    body .paragraph,
+    body .about,
+    body .skills,
+    body .blog-title,
+    body .post-entry,
+    body #post-content {
+        padding: 15px;
+        margin: 10px;
+        box-sizing: border-box;
+    }
+
+    /* Long words / links (like the email address) wrap instead of overflowing */
+    body {
+        overflow-wrap: anywhere;
+    }
+
+    /* Smaller headings on small screens */
+    body h1 {
+        font-size: 28px;
+    }
+
+    body .introduction,
+    body .paragraph,
+    body .skills {
+        font-size: 18px;
+    }
+
+    /* Vlogs page: full-width box and a 16:9 video that scales with the screen */
+    body .video-section {
+        width: auto;
+        margin: 10px;
+        padding: 10px;
+    }
+
+    body .video-container iframe {
+        height: auto;
+        aspect-ratio: 16 / 9;
+    }
+
+    body .video-header p,
+    body .video-description {
+        font-size: 20px;
+    }
+
+    /* Projects page window */
+    body .all-projects-wrapper {
+        width: auto;
+        margin: 10px;
+    }
+
+    /* Archive / contact buttons: two-per-row friendly sizes */
+    body .box button,
+    body .blog-box button {
+        padding: 10px 14px;
+    }
 }

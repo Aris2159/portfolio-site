@@ -6,6 +6,12 @@ const course = params.get("course");
 const title = document.getElementById("course-title");
 const container = document.getElementById("course-content");
 
+// sends the user to the login page
+function redirectToLogin() {
+    window.location.href = "/login/login.html?next=" +
+        encodeURIComponent(window.location.pathname + window.location.search);
+}
+
 async function loadCourse() {
 
     if (!course) {
@@ -20,6 +26,12 @@ async function loadCourse() {
         const response = await fetch(
             `${API}?type=list&path=${encodeURIComponent(course)}`
         );
+
+        // Not logged in
+        if (response.status === 401) {
+            redirectToLogin();
+            return;
+        }
 
         if (!response.ok) {
             throw new Error("Could not load course");
@@ -60,6 +72,12 @@ async function loadFolder(folder) {
             `${API}?type=list&path=${encodeURIComponent(course + "/" + folder)}`
         );
 
+        // session expired while browsing
+        if (response.status === 401) {
+            redirectToLogin();
+            return;
+        }
+
         if (!response.ok) {
             throw new Error("Could not load folder");
         }
@@ -67,7 +85,7 @@ async function loadFolder(folder) {
         const files = await response.json();
 
         container.innerHTML = "";
-
+        // Add a back button to return to the course view
         const backContainer = document.createElement("div");
         backContainer.className = "folder-navigation";
         const backButton = document.createElement("button");
@@ -76,6 +94,8 @@ async function loadFolder(folder) {
         backContainer.appendChild(backButton);
         container.appendChild(backContainer);
 
+
+        // Filter out hidden files and .gitkeep
         const visibleFiles = files.filter(file =>
             file.type === "file" && file.name !== ".gitkeep"
         );
@@ -88,12 +108,15 @@ async function loadFolder(folder) {
             link.rel = "noopener noreferrer";
             container.appendChild(link);
         });
-
+        // If no visible files are found, display a message
         if (visibleFiles.length === 0) {
             container.appendChild(document.createTextNode("No files found."));
         }
 
-    } catch (error) {
+
+    } 
+    // session expired while browsing
+    catch (error) {
         console.error(error);
         container.textContent = "Unable to load files.";
     }
