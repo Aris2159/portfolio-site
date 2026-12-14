@@ -137,7 +137,9 @@ function clearSessionCookie() {
 
 // Convenience check used by protected functions (like github.js)
 function isLoggedIn(event) {
-    return verifyToken(getSessionCookie(event), process.env.SESSION_SECRET);
+    // Clean the secret the same way login.js does (strip spaces/quotes from pasted values)
+    const secret = String(process.env.SESSION_SECRET || "").trim().replace(/^["']+|["']+$/g, "").trim();
+    return verifyToken(getSessionCookie(event), secret);
 }
 
 module.exports = {

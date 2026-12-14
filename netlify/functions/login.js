@@ -9,7 +9,12 @@ const {
 exports.handler = async function (event) {
 
     // Read the secrets from environment variables (.env locally, Netlify UI in production)
-    const { ADMIN_USERNAME, ADMIN_PASSWORD_HASH, SESSION_SECRET } = process.env;
+    // clean() removes spaces, line breaks and surrounding quotes that can sneak in
+    // when values are pasted into Netlify's environment variable settings
+    const clean = value => String(value || "").trim().replace(/^["']+|["']+$/g, "").trim();
+    const ADMIN_USERNAME = clean(process.env.ADMIN_USERNAME);
+    const ADMIN_PASSWORD_HASH = clean(process.env.ADMIN_PASSWORD_HASH);
+    const SESSION_SECRET = clean(process.env.SESSION_SECRET);
 
     // ---------------- Logout ----------------
     const params = event.queryStringParameters || {};
