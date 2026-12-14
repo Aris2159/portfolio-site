@@ -38,7 +38,14 @@ exports.handler = async function (event) {
 
     // Stop if the server hasn't been configured with the secrets
     if (!ADMIN_USERNAME || !ADMIN_PASSWORD_HASH || !SESSION_SECRET) {
-        return { statusCode: 500, body: "Missing server configuration" };
+        // Say WHICH settings are missing (names only, never their values)
+        // so it's easy to fix in Netlify -> Site configuration -> Environment variables
+        const missing = [
+            !ADMIN_USERNAME && "ADMIN_USERNAME",
+            !ADMIN_PASSWORD_HASH && "ADMIN_PASSWORD_HASH",
+            !SESSION_SECRET && "SESSION_SECRET"
+        ].filter(Boolean);
+        return { statusCode: 500, body: "Missing server configuration: " + missing.join(", ") };
     }
 
     // Parse the JSON the login form sent
